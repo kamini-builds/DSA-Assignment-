@@ -1,0 +1,55 @@
+
+import java.util.Stack;
+
+public class BaseballGame {
+    public int calPoints(String[] operations) {
+
+        Stack<Integer> stack = new Stack<>();
+
+        for (String op : operations) {
+
+            if (op.equals("+")) {
+
+                int last = stack.pop();
+                int secondLast = stack.peek();
+
+                stack.push(last);
+                stack.push(last + secondLast);
+
+            } 
+            else if (op.equals("D")) {
+
+                stack.push(2 * stack.peek());
+
+            } 
+            else if (op.equals("C")) {
+
+                stack.pop();
+
+            } 
+            else {
+
+                stack.push(Integer.parseInt(op));
+            }
+        }
+
+        int sum = 0;
+
+        while (!stack.isEmpty()) {
+            sum += stack.pop();
+        }
+
+        return sum;
+    }
+
+    public static void main(String[] args) {
+
+    BaseballGame obj = new BaseballGame();
+
+        String[] operations = {"5", "2", "C", "D", "+"};
+
+        System.out.println(obj.calPoints(operations));
+    }
+}
+
+   
